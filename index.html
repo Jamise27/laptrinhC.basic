@@ -142,6 +142,7 @@ footer{background:var(--ink);color:#e9e6d9;padding:30px 20px;margin-top:20px}
   </div>
   <div class="nav-links" data-part="3">
     <a href="#mindmap3">🗺️ Chuỗi ký tự</a>
+    <a href="#mindmap3b">🗺️ Con trỏ</a>
   </div>
 </nav>
 
@@ -3643,6 +3644,7 @@ printf("%c %s %s", *p, p, p + 2);
     </div>
   </div>
 
+  <div class="example-box blue"><b>➡️ Học sâu hơn:</b> xem nhóm <a href="#mindmap3b">Con trỏ</a> ngay bên dưới (10 chủ đề).</div>
   <div class="example-box"><b>⭐ Ghi nhớ:</b> Con trỏ = biến chứa <b>địa chỉ</b>. <code>&amp;x</code> lấy địa chỉ, <code>*p</code> lấy giá trị tại địa chỉ. <code>NULL</code> = không trỏ đâu cả. Bài này chỉ cần hiểu ý cơ bản, con trỏ sẽ học sâu ở bài sau.</div>
   <details class="quiz"><summary>❓ Tự kiểm tra: <code>int a = 7; int *p = &amp;a; *p = 9;</code> thì <code>a</code> bằng bao nhiêu?</summary>
     <div class="ans"><b>9</b>. <code>*p = 9</code> ghi số 9 vào ô nhớ mà <code>p</code> trỏ tới, chính là ô của <code>a</code>.</div>
@@ -3841,6 +3843,687 @@ for (int i = 0; s[i] != '\0'; i++) {   <span class="c-num">// duyệt tới '\0'
 </div>
 
 </section>
+<!-- ======================= PHẦN 3 (tiếp): CON TRỎ ======================= -->
+<hr style="border:none;border-top:2px dashed var(--line);margin:44px 0 0;">
+
+<div class="hero" id="ct-top">
+  <div>
+    <span class="eyebrow">👉 Phần 3 · Tiếp theo · Giải thích dễ hiểu</span>
+    <h1>Con <span class="accent">trỏ</span> (Pointer)</h1>
+    <p>Con trỏ là <b>biến chứa địa chỉ</b> của một biến khác. Nhóm này gồm: khai báo, toán tử <code>&amp;</code> và <code>*</code>, <code>NULL</code>, hiển thị địa chỉ, con trỏ với <code>const</code>, con trỏ <code>void</code>, quan hệ với mảng và chuỗi, truyền tham chiếu vào hàm. Mỗi chủ đề có hộp <b>🍼 Hiểu nhanh</b> nói theo kiểu <b>biến và giá trị của biến</b>, ví dụ đã chạy thử và câu <b>❓ tự kiểm tra</b>.</p>
+    <div class="hero-tags">
+      <span class="tag t1">&amp;x · *p</span>
+      <span class="tag t2">NULL</span>
+      <span class="tag t3">const</span>
+      <span class="tag t4">void *</span>
+      <span class="tag t5">*(a + i)</span>
+    </div>
+  </div>
+  <div class="hero-code">
+    <div class="dots"><span></span><span></span><span></span></div>
+    <pre style="margin:0;white-space:pre-wrap;">int x = 5;
+int *p = &amp;x;   // p chứa địa chỉ của x
+*p = 9;         // x thành 9</pre>
+  </div>
+</div>
+
+<section id="mindmap3b" style="padding-top:10px;">
+  <h2 class="sec-title">🗺️ Bản đồ Phần 3 · Con trỏ</h2>
+  <div class="mindmap-wrap">
+    <div class="mindmap" style="min-height:760px;">
+      <svg viewBox="0 0 940 760" preserveAspectRatio="none">
+        <line x1="470" y1="380" x2="470" y2="84" stroke="#f6c445" stroke-width="2.5" stroke-dasharray="5 5"/>
+        <line x1="470" y1="380" x2="691" y2="140" stroke="#e45f2b" stroke-width="2.5" stroke-dasharray="5 5"/>
+        <line x1="470" y1="380" x2="828" y2="288" stroke="#a0e548" stroke-width="2.5" stroke-dasharray="5 5"/>
+        <line x1="470" y1="380" x2="828" y2="472" stroke="#72fa93" stroke-width="2.5" stroke-dasharray="5 5"/>
+        <line x1="470" y1="380" x2="691" y2="620" stroke="#9ac1f0" stroke-width="2.5" stroke-dasharray="5 5"/>
+        <line x1="470" y1="380" x2="470" y2="676" stroke="#f6c445" stroke-width="2.5" stroke-dasharray="5 5"/>
+        <line x1="470" y1="380" x2="249" y2="620" stroke="#e45f2b" stroke-width="2.5" stroke-dasharray="5 5"/>
+        <line x1="470" y1="380" x2="112" y2="472" stroke="#a0e548" stroke-width="2.5" stroke-dasharray="5 5"/>
+        <line x1="470" y1="380" x2="112" y2="288" stroke="#72fa93" stroke-width="2.5" stroke-dasharray="5 5"/>
+        <line x1="470" y1="380" x2="249" y2="140" stroke="#9ac1f0" stroke-width="2.5" stroke-dasharray="5 5"/>
+      </svg>
+
+      <div class="mm-center">PHẦN 3<br><span style="font-weight:400;font-size:.7rem;opacity:.9;">Con trỏ</span></div>
+
+      <a href="#p3b-t1-khai-niem" class="mm-node" style="left:40.5%;top:6.8%;">
+        <span class="num" style="background:#f6c445;">1</span>
+        <div class="title">Khái niệm & khai báo</div>
+        <div class="desc">Chuyển hướng, int *p</div>
+      </a>
+      <a href="#p3b-t2-toan-tu" class="mm-node" style="left:64.0%;top:14.2%;">
+        <span class="num" style="background:#e45f2b;color:#fff;">2</span>
+        <div class="title">Toán tử &, * và NULL</div>
+        <div class="desc">Lấy địa chỉ, lấy giá trị</div>
+      </a>
+      <a href="#p3b-t3-hien-thi" class="mm-node" style="left:78.5%;top:33.7%;">
+        <span class="num" style="background:#a0e548;">3</span>
+        <div class="title">Hiển thị & kích thước</div>
+        <div class="desc">%p, sizeof, 8 byte</div>
+      </a>
+      <a href="#p3b-t4-bieu-thuc" class="mm-node" style="left:78.5%;top:57.8%;">
+        <span class="num" style="background:#72fa93;">4</span>
+        <div class="title">Con trỏ trong biểu thức</div>
+        <div class="desc">*p += 25, scanf</div>
+      </a>
+      <a href="#p3b-t5-const" class="mm-node" style="left:64.0%;top:77.3%;">
+        <span class="num" style="background:#9ac1f0;">5</span>
+        <div class="title">Con trỏ & const</div>
+        <div class="desc">Con trỏ hằng, hằng con trỏ</div>
+      </a>
+      <a href="#p3b-t6-void" class="mm-node" style="left:40.5%;top:84.8%;">
+        <span class="num" style="background:#f6c445;">6</span>
+        <div class="title">Con trỏ void</div>
+        <div class="desc">void *, ép kiểu</div>
+      </a>
+      <a href="#p3b-t7-mang" class="mm-node" style="left:17.0%;top:77.3%;">
+        <span class="num" style="background:#e45f2b;color:#fff;">7</span>
+        <div class="title">Con trỏ & mảng</div>
+        <div class="desc">a[i] = *(a+i), phép toán</div>
+      </a>
+      <a href="#p3b-t8-chuoi" class="mm-node" style="left:2.5%;top:57.8%;">
+        <span class="num" style="background:#a0e548;">8</span>
+        <div class="title">Con trỏ & chuỗi</div>
+        <div class="desc">textPtr++, copyString</div>
+      </a>
+      <a href="#p3b-t9-ham" class="mm-node" style="left:2.5%;top:33.7%;">
+        <span class="num" style="background:#72fa93;">9</span>
+        <div class="title">Truyền tham chiếu</div>
+        <div class="desc">swap, const, trả về con trỏ</div>
+      </a>
+      <a href="#p3b-t10-bai-tap" class="mm-node" style="left:17.0%;top:14.2%;">
+        <span class="num" style="background:#9ac1f0;">10</span>
+        <div class="title">Bài tập & đọc code</div>
+        <div class="desc">Lab 10, câu hỏi thường gặp</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="chi-tiet-3b" data-map="mindmap3b" style="padding-top:6px;">
+
+<!-- ========== P3B TOPIC 1 ========== -->
+<div class="topic k1" id="p3b-t1-khai-niem">
+  <div class="topic-head">
+    <div class="topic-num">1</div>
+    <div><h3>Khái niệm, lợi ích và cách khai báo con trỏ</h3><div class="sub">Chuyển hướng (indirection) · tại sao dùng con trỏ · int *p</div></div>
+  </div>
+
+  <div class="easy-box"><b>🍼 Hiểu nhanh:</b> Biến thường chứa <b>giá trị</b> (ví dụ số 5). Con trỏ là biến chứa <b>địa chỉ</b> của một biến khác. Có địa chỉ thì truy cập được giá trị của biến đó một cách <b>gián tiếp</b>, gọi là <b>chuyển hướng</b> (indirection). Slide ví dụ: bạn không tự đặt mua hộp mực mà nhờ phòng mua hàng đặt giúp.</div>
+
+  <div class="grid2">
+    <div class="info-card">
+      <h4>🤔 Tại sao dùng con trỏ?</h4>
+      <ul>
+        <li>Giúp làm việc với <b>mảng và chuỗi</b> dễ hơn, nhanh hơn.</li>
+        <li>Cho phép <b>hàm sửa dữ liệu</b> được truyền vào, và lấy được <b>nhiều giá trị</b> từ một hàm (ví dụ <code>scanf</code>, hàm <code>swap</code>).</li>
+        <li>Nhiều chỗ trong chương trình cùng tham chiếu <b>một vùng nhớ</b>: sửa ở một nơi, nơi khác thấy ngay.</li>
+        <li>Tạo <b>bộ nhớ động</b> (<code>malloc</code>) khi chương trình đang chạy, tiết kiệm bộ nhớ.</li>
+        <li>Xây dựng cấu trúc dữ liệu phức tạp: stack, queue, linked list.</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h4>📝 Khai báo con trỏ</h4>
+<pre class="code" style="margin:6px 0;">int *pnumber;    <span class="c-num">// con trỏ đến int</span>
+char *pc;        <span class="c-num">// con trỏ đến char</span>
+float *pf, *pg;  <span class="c-num">// 2 con trỏ float</span>
+pointer ptr;     <span class="c-num">// SAI</span></pre>
+      <ul>
+        <li>Phải ghi <b>kiểu của biến được trỏ tới</b>: con trỏ <code>int *</code> chỉ trỏ tới biến <code>int</code>. Máy cần biết kiểu để đọc đúng số byte.</li>
+        <li>Kiểu của <code>pnumber</code> là <code>int *</code>. Dấu cách giữa <code>*</code> và tên là tùy ý.</li>
+        <li>Nên đặt tên con trỏ bắt đầu bằng <b>p</b> để dễ nhận ra.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="info-card">
+      <h4>⚠️ Bẫy khi khai báo nhiều biến</h4>
+<pre class="code" style="margin:0;">int *p, q;       <span class="c-num">// p là con trỏ, q là int thường</span>
+double value, *pVal, fnum;
+<span class="c-num">// chỉ pVal là con trỏ</span></pre>
+      <p style="margin-top:6px;">Dấu <code>*</code> chỉ áp dụng cho <b>biến đứng ngay sau nó</b>. Mình kiểm tra: <code>sizeof(p)</code> = 8, <code>sizeof(q)</code> = 4.</p>
+    </div>
+    <div class="info-card">
+      <h4>🔢 Con trỏ không phải số nguyên</h4>
+      <ul>
+        <li>Giá trị con trỏ là địa chỉ, bên trong máy lưu như một số không dấu, nhưng con trỏ là <b>một kiểu riêng</b>.</li>
+        <li>Có phép tính làm với số được mà <b>không làm với con trỏ được</b>: không nhân, không chia hai con trỏ (gcc báo <code>invalid operands to binary *</code>).</li>
+        <li>In con trỏ dùng <code>%p</code>, không dùng <code>%d</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="example-box"><b>⭐ Ghi nhớ:</b> Con trỏ = <b>biến chứa địa chỉ</b>. Khai báo: <code>kieu *ten;</code>. <code>int *p, q;</code> thì chỉ <code>p</code> là con trỏ.</div>
+  <details class="quiz"><summary>❓ Tự kiểm tra: <code>char *a, b, *c;</code> có mấy con trỏ?</summary>
+    <div class="ans">2 con trỏ: <code>a</code> và <code>c</code>. Còn <code>b</code> là biến <code>char</code> thường.</div>
+  </details>
+</div>
+
+<!-- ========== P3B TOPIC 2 ========== -->
+<div class="topic k2" id="p3b-t2-toan-tu">
+  <div class="topic-head">
+    <div class="topic-num">2</div>
+    <div><h3>Toán tử &amp;, toán tử * và con trỏ NULL</h3><div class="sub">Lấy địa chỉ · lấy giá trị tại địa chỉ · khởi tạo an toàn</div></div>
+  </div>
+
+  <div class="easy-box"><b>🍼 Hiểu nhanh:</b> Với <code>int x = 5; int *p = &amp;x;</code>: <code>&amp;x</code> là <b>địa chỉ</b> của x; <code>p</code> có <b>giá trị là địa chỉ</b> của x; <code>*p</code> là <b>giá trị tại địa chỉ p chứa</b>, tức chính là x. Nhớ hai cặp: <b><code>p</code> bằng <code>&amp;x</code></b>, và <b><code>*p</code> bằng <code>x</code></b>.</div>
+
+  <table class="spec">
+    <tr><th>Viết</th><th>Là gì</th><th>Ví dụ <code>int x = 5; int *p = &amp;x;</code></th></tr>
+    <tr><td><code>x</code></td><td>Giá trị của biến x</td><td>5</td></tr>
+    <tr><td><code>&amp;x</code></td><td>Địa chỉ của biến x (<b>toán tử lấy địa chỉ</b>)</td><td>0x7fff...41c</td></tr>
+    <tr><td><code>p</code></td><td>Giá trị của biến p = một địa chỉ</td><td>0x7fff...41c (giống <code>&amp;x</code>)</td></tr>
+    <tr><td><code>*p</code></td><td>Giá trị tại địa chỉ p chứa (<b>toán tử tham chiếu ngược</b>, dereference)</td><td>5 (giống <code>x</code>)</td></tr>
+    <tr><td><code>&amp;p</code></td><td>Địa chỉ của chính biến con trỏ p</td><td>một địa chỉ khác</td></tr>
+  </table>
+
+  <div class="grid2">
+    <div class="info-card">
+      <h4>Dấu * có 3 nghĩa, tùy chỗ đứng</h4>
+      <ul>
+        <li><b>Trong khai báo</b> <code>int *p;</code>: báo rằng p là con trỏ.</li>
+        <li><b>Trong câu lệnh</b> <code>*p = 9;</code>: lấy hoặc sửa giá trị tại địa chỉ p chứa.</li>
+        <li><b>Giữa hai số</b> <code>a * b</code>: phép nhân.</li>
+      </ul>
+      <p>Dòng <code>int *p = &amp;x;</code> đọc là "tạo con trỏ p và cho p chứa địa chỉ của x", <b>không phải</b> "gán <code>&amp;x</code> vào <code>*p</code>".</p>
+    </div>
+    <div class="info-card">
+      <h4>Thứ tự khai báo</h4>
+<pre class="code" style="margin:0;">int number = 99;
+int *pnumber = &amp;number;  <span class="c-num">// number phải có trước</span></pre>
+      <p style="margin-top:6px;">Biến phải được khai báo <b>trước</b> con trỏ trỏ tới nó, để trình biên dịch đã cấp chỗ và có địa chỉ.</p>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="info-card">
+      <h4>🚫 Con trỏ NULL</h4>
+<pre class="code" style="margin:0;">int *pvalue = NULL;  <span class="c-num">// không trỏ đâu cả</span>
+int *pvalue2 = 0;    <span class="c-num">// giống hệt NULL</span>
+
+if (!pvalue) { ... }  <span class="c-num">// đúng khi pvalue là NULL</span>
+if (pvalue != NULL)   <span class="c-num">// cách viết rõ nghĩa hơn</span></pre>
+      <ul style="margin-top:6px;">
+        <li><code>NULL</code> là hằng số đặc biệt, với con trỏ thì tương đương <b>0</b>.</li>
+        <li>Có sẵn khi <code>#include</code> <code>stdio.h</code>, <code>stdlib.h</code>, <code>string.h</code> hoặc <code>stddef.h</code>.</li>
+        <li>Nên <b>kiểm tra NULL trước khi dùng <code>*p</code></b>, nhất là khi con trỏ được truyền vào hàm hoặc nhận từ <code>malloc</code>.</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h4>💥 Con trỏ chưa khởi tạo: lỗi nghiêm trọng</h4>
+<pre class="code" style="margin:0;">int *pt;   <span class="c-num">// chưa khởi tạo: chứa địa chỉ rác</span>
+*pt = 5;   <span class="c-num">// ghi 5 vào chỗ nào đó không biết</span></pre>
+      <ul style="margin-top:6px;">
+        <li>Khai báo con trỏ chỉ cấp chỗ cho <b>chính con trỏ</b>, không cấp chỗ cho dữ liệu.</li>
+        <li><code>pt</code> chứa giá trị rác, ghi qua nó có thể ghi đè dữ liệu khác hoặc làm chương trình bị <b>hệ điều hành dừng</b> (crash).</li>
+        <li>Trước khi dùng <code>*p</code>, phải gán cho p <b>địa chỉ của một biến có thật</b> hoặc vùng nhớ từ <code>malloc</code>. Chưa biết trỏ đâu thì gán <code>NULL</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="example-box"><b>⭐ Ghi nhớ:</b> <code>&amp;</code> lấy <b>địa chỉ</b>, <code>*</code> lấy <b>giá trị tại địa chỉ</b>. Luôn khởi tạo con trỏ: <code>= &amp;bien</code> hoặc <code>= NULL</code>. Không bao giờ dùng <code>*p</code> khi p chưa trỏ vào đâu.</div>
+  <details class="quiz"><summary>❓ Tự kiểm tra: <code>int a = 3; int *q = &amp;a;</code> thì <code>q</code>, <code>*q</code>, <code>&amp;a</code> là địa chỉ hay giá trị?</summary>
+    <div class="ans"><code>q</code>: địa chỉ (của a). <code>*q</code>: giá trị 3. <code>&amp;a</code>: địa chỉ của a, bằng <code>q</code>.</div>
+  </details>
+</div>
+
+<!-- ========== P3B TOPIC 3 ========== -->
+<div class="topic k3" id="p3b-t3-hien-thi">
+  <div class="topic-head">
+    <div class="topic-num">3</div>
+    <div><h3>Hiển thị địa chỉ và kích thước con trỏ</h3><div class="sub">%p · (void *) · sizeof · %zu</div></div>
+  </div>
+
+  <div class="easy-box"><b>🍼 Hiểu nhanh:</b> In địa chỉ dùng <b><code>%p</code></b>, kết quả là số hệ 16 (ví dụ <code>0x7ffd78ddebcc</code>). Con trỏ chỉ chứa địa chỉ, nên trên hệ 64 bit <b>mọi con trỏ đều 8 byte</b>, dù trỏ tới <code>char</code> hay <code>double</code>.</div>
+
+  <div class="grid2">
+    <div class="info-card">
+<pre class="code" style="margin:0;">int number = 10;
+int *pnumber = NULL;
+pnumber = &amp;number;
+
+<span class="c-num">// địa chỉ number:</span>
+printf("%p\n", (void *)&amp;number);
+<span class="c-num">// địa chỉ pnumber:</span>
+printf("%p\n", (void *)&amp;pnumber);
+<span class="c-num">// giá trị pnumber = địa chỉ number:</span>
+printf("%p\n", (void *)pnumber);
+printf("%d\n", *pnumber);          <span class="c-num">// 10</span>
+printf("%zu\n", sizeof(pnumber));  <span class="c-num">// 8</span></pre>
+    </div>
+    <div class="info-card">
+      <h4>Đọc kết quả</h4>
+      <ul>
+        <li><b>Giá trị của pnumber = địa chỉ của number</b>, vì đã gán <code>pnumber = &amp;number</code>.</li>
+        <li><b>Địa chỉ của pnumber khác</b>: con trỏ cũng là một biến, nằm ở ô nhớ riêng.</li>
+        <li><code>(void *)</code> trước địa chỉ: <code>%p</code> mong đợi đúng kiểu <code>void *</code>; ép kiểu để tránh cảnh báo. Kiểu của <code>&amp;pnumber</code> là "con trỏ trỏ tới con trỏ int" (<code>int **</code>).</li>
+        <li>Hệ 64 bit: con trỏ <b>8 byte</b>, địa chỉ tối đa 16 ký tự hệ 16. Hệ hoặc trình biên dịch 32 bit: <b>4 byte</b>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <table class="spec">
+    <tr><th>Kiểu</th><th>Kích thước biến</th><th>Kích thước con trỏ (64 bit)</th></tr>
+    <tr><td><code>char</code></td><td>1</td><td>8</td></tr>
+    <tr><td><code>short</code></td><td>2</td><td>8</td></tr>
+    <tr><td><code>int</code>, <code>float</code></td><td>4</td><td>8</td></tr>
+    <tr><td><code>double</code></td><td>8</td><td>8</td></tr>
+    <tr><td><code>long int</code></td><td>4 (Windows) / 8 (Linux)</td><td>8</td></tr>
+  </table>
+
+  <div class="example-box"><b>⭐ Ghi nhớ:</b> <code>%p</code> cho địa chỉ, <code>%zu</code> cho kết quả của <code>sizeof</code> (kiểu <code>size_t</code>). Câu hỏi "con trỏ kiểu X trên hệ 64 bit bao nhiêu byte" luôn là <b>8</b>. Bẫy: <code>sizeof(p)</code> là kích thước con trỏ, còn <code>sizeof(*p)</code> là kích thước kiểu được trỏ tới.</div>
+  <div class="example-box blue"><b>🔎 Hiệu chỉnh nội dung slide:</b> Slide in kích thước bằng <code>%zd</code>; <code>sizeof</code> trả về <code>size_t</code> là kiểu <b>không dấu</b> nên mã đúng là <b><code>%zu</code></b> (chữ u = unsigned). Nếu Dev-C++ đời cũ in ra chữ "zu", dùng <code>%d</code> với <code>(int)sizeof(p)</code>. Slide cũng in <code>&amp;number</code> bằng <code>%p</code> mà không ép <code>(void *)</code>: vẫn chạy nhưng cách chuẩn là có ép kiểu.</div>
+</div>
+
+<!-- ========== P3B TOPIC 4 ========== -->
+<div class="topic k4" id="p3b-t4-bieu-thuc">
+  <div class="topic-head">
+    <div class="topic-num">4</div>
+    <div><h3>Dùng con trỏ trong biểu thức và để nhập dữ liệu</h3><div class="sub">*p trong phép tính · sửa biến qua con trỏ · scanf qua con trỏ</div></div>
+  </div>
+
+  <div class="easy-box"><b>🍼 Hiểu nhanh:</b> Nếu p trỏ tới x thì <b>dùng <code>*p</code> ở đâu cũng giống dùng <code>x</code> ở đó</b>: trong phép tính, phép so sánh, hay vế trái của phép gán. Sửa <code>*p</code> là sửa <code>x</code>.</div>
+
+  <div class="grid2">
+    <div class="info-card">
+      <h4>Trong biểu thức</h4>
+<pre class="code" style="margin:0;">int number = 15;
+int *pointer = &amp;number;
+int result = *pointer + 5;   <span class="c-num">// 15 + 5 = 20</span>
+
+int value = 999;
+int *pnumber = &amp;value;
+*pnumber += 25;              <span class="c-num">// value = 1024</span></pre>
+      <p style="margin-top:6px;">Một con trỏ có thể lần lượt trỏ tới <b>nhiều biến khác nhau</b> (cùng kiểu) ở các thời điểm khác nhau.</p>
+    </div>
+    <div class="info-card">
+      <h4>Nhập dữ liệu qua con trỏ</h4>
+<pre class="code" style="margin:0;">int value = 0;
+int *pvalue = &amp;value;
+scanf(" %d", pvalue);      <span class="c-num">// không có &amp;</span>
+printf("You entered %d.\n", value);</pre>
+      <p style="margin-top:6px;"><code>scanf</code> cần <b>địa chỉ</b>. <code>pvalue</code> đã chứa địa chỉ của value nên đưa thẳng vào, <b>không thêm <code>&amp;</code></b>. Viết <code>&amp;pvalue</code> là sai (đó là địa chỉ của chính con trỏ).</p>
+    </div>
+  </div>
+
+  <h4 style="margin:14px 0 8px;">🧪 Theo dõi ví dụ num1, num2 của slide</h4>
+  <table class="spec">
+    <tr><th>Dòng</th><th>num1</th><th>num2</th><th>pnum trỏ tới</th></tr>
+    <tr><td><code>long num1 = 0L, num2 = 0L; long *pnum = NULL;</code></td><td>0</td><td>0</td><td>không đâu</td></tr>
+    <tr><td><code>pnum = &amp;num1;</code></td><td>0</td><td>0</td><td>num1</td></tr>
+    <tr><td><code>*pnum = 2L;</code></td><td><b>2</b></td><td>0</td><td>num1</td></tr>
+    <tr><td><code>++num2;</code></td><td>2</td><td><b>1</b></td><td>num1</td></tr>
+    <tr><td><code>num2 += *pnum;</code></td><td>2</td><td><b>3</b></td><td>num1</td></tr>
+    <tr><td><code>pnum = &amp;num2;</code></td><td>2</td><td>3</td><td><b>num2</b></td></tr>
+    <tr><td><code>++*pnum;</code></td><td>2</td><td><b>4</b></td><td>num2</td></tr>
+  </table>
+  <p class="sub" style="margin:0 0 10px;">In ra: <code>num1 = 2  num2 = 4  *pnum = 4  *pnum + num2 = 8</code> (đã chạy thử). <code>++*pnum</code> là <code>++(*pnum)</code>: tăng <b>giá trị</b>, không dịch con trỏ.</p>
+
+  <div class="example-box"><b>⭐ Ghi nhớ:</b> Gặp <code>*p = ...</code>, hỏi ngay "<b>p đang trỏ tới biến nào?</b>" rồi sửa luôn biến đó. Một con trỏ có thể đổi chỗ trỏ, nên phải theo dõi nó trỏ tới đâu ở từng dòng.</div>
+  <div class="example-box blue"><b>🔎 Lưu ý khi gõ lại code slide:</b> font slide làm <b>số 0 giống chữ o</b> (<code>oL</code>, <code>return o</code>): phải gõ số 0. Một số slide viết <code>void main(void)</code>: nên sửa thành <code>int main(void)</code> và có <code>return 0;</code>.</div>
+  <details class="quiz"><summary>❓ Tự kiểm tra: thêm <code>*pnum = 10;</code> ngay trước <code>printf</code> trong ví dụ trên thì in ra gì?</summary>
+    <div class="ans"><code>num1 = 2  num2 = 10  *pnum = 10  *pnum + num2 = 20</code>. Lúc đó pnum trỏ tới num2, nên num2 thành 10.</div>
+  </details>
+</div>
+
+<!-- ========== P3B TOPIC 5 ========== -->
+<div class="topic k5" id="p3b-t5-const">
+  <div class="topic-head">
+    <div class="topic-num">5</div>
+    <div><h3>Con trỏ và từ khóa const</h3><div class="sub">Con trỏ hằng · hằng con trỏ · khóa cả hai</div></div>
+  </div>
+
+  <div class="easy-box"><b>🍼 Hiểu nhanh:</b> Với một con trỏ p có <b>hai thứ</b> có thể thay đổi: <b><code>p</code></b> (địa chỉ nó chứa) và <b><code>*p</code></b> (giá trị tại địa chỉ đó). <code>const</code> khóa một trong hai, tùy vị trí: <b><code>const</code> đứng trước <code>*</code> khóa giá trị, đứng sau <code>*</code> khóa địa chỉ</b>.</div>
+
+  <table class="spec">
+    <tr><th>Khai báo</th><th>Tên gọi</th><th><code>*p = ...</code></th><th><code>p = ...</code></th></tr>
+    <tr><td><code>const int *p</code> (= <code>int const *p</code>)</td><td><b>Con trỏ hằng</b> (con trỏ trỏ tới hằng, pointer to constant)</td><td><b>Lỗi</b></td><td>Được</td></tr>
+    <tr><td><code>int * const p</code></td><td><b>Hằng con trỏ</b> (constant pointer)</td><td>Được</td><td><b>Lỗi</b></td></tr>
+    <tr><td><code>const int * const p</code></td><td>Khóa cả hai</td><td><b>Lỗi</b></td><td><b>Lỗi</b></td></tr>
+  </table>
+
+  <div class="grid2">
+    <div class="info-card">
+      <h4>1️⃣ Con trỏ hằng</h4>
+<pre class="code" style="margin:0;">long value = 9999L;
+const long *pvalue = &amp;value;
+*pvalue = 8888L;   <span class="c-num">// LỖI: read-only location</span>
+value = 7777L;     <span class="c-num">// ĐƯỢC: sửa trực tiếp biến</span>
+long number = 8888L;
+pvalue = &amp;number;  <span class="c-num">// ĐƯỢC: đổi chỗ trỏ</span></pre>
+      <ul style="margin-top:6px;">
+        <li>Chỉ cấm <b>sửa qua con trỏ</b>; biến gốc vẫn sửa trực tiếp được (mình chạy thử: sau <code>value = 7777L</code> thì <code>*pvalue</code> = 7777).</li>
+        <li>Dù đổi sang trỏ biến khác, vẫn không được sửa qua <code>pvalue</code>.</li>
+        <li>Hay dùng cho <b>tham số hàm chỉ đọc</b>: <code>int demKyTu(const char *s)</code>.</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h4>2️⃣ Hằng con trỏ</h4>
+<pre class="code" style="margin:0;">int count = 43;
+int * const pcount = &amp;count;
+*pcount = 345;     <span class="c-num">// ĐƯỢC: count = 345</span>
+int item = 34;
+pcount = &amp;item;    <span class="c-num">// LỖI: read-only variable</span></pre>
+      <ul style="margin-top:6px;">
+        <li>Con trỏ <b>luôn trỏ một địa chỉ</b>, không đổi được; trình biên dịch kiểm tra mọi chỗ cố đổi.</li>
+        <li>Phải gán địa chỉ <b>ngay lúc khai báo</b>.</li>
+      </ul>
+      <h4 style="margin-top:10px;">3️⃣ Khóa cả hai</h4>
+<pre class="code" style="margin:0;">int item = 25;
+const int * const pitem = &amp;item;</pre>
+      <p style="margin-top:6px;">Không đổi địa chỉ, không sửa giá trị qua <code>pitem</code>.</p>
+    </div>
+  </div>
+
+  <div class="example-box"><b>⭐ Ghi nhớ:</b> Cú pháp: con trỏ hằng <code>const &lt;kiểu&gt; *&lt;tên&gt;;</code>, hằng con trỏ <code>&lt;kiểu&gt; *const &lt;tên&gt;;</code>. Đọc vị trí <code>const</code> so với dấu <code>*</code>.</div>
+  <details class="quiz"><summary>❓ Tự kiểm tra: với <code>int * const p = &amp;x;</code>, dòng nào lỗi: <code>*p = 3;</code> hay <code>p = &amp;y;</code>?</summary>
+    <div class="ans"><code>p = &amp;y;</code> lỗi (hằng con trỏ khóa địa chỉ). <code>*p = 3;</code> được, x thành 3.</div>
+  </details>
+</div>
+
+<!-- ========== P3B TOPIC 6 ========== -->
+<div class="topic k1" id="p3b-t6-void">
+  <div class="topic-head">
+    <div class="topic-num">6</div>
+    <div><h3>Con trỏ kiểu void</h3><div class="sub">Con trỏ đa năng · phải ép kiểu trước khi lấy giá trị</div></div>
+  </div>
+
+  <div class="easy-box"><b>🍼 Hiểu nhanh:</b> <code>void</code> nghĩa là "không có kiểu". Con trỏ <code>void *</code> chứa được <b>địa chỉ của biến bất kỳ kiểu nào</b>, nhưng vì không biết kiểu nên <b>không thể dùng <code>*p</code> trực tiếp</b>. Muốn lấy giá trị phải <b>ép kiểu</b> sang con trỏ có kiểu trước.</div>
+
+  <div class="grid2">
+    <div class="info-card">
+<pre class="code" style="margin:0;">int i = 10;
+float f = 2.34;
+char ch = 'k';
+void *vptr;
+
+vptr = &amp;i;
+printf("%d\n", *(int *)vptr);     <span class="c-num">// 10</span>
+vptr = &amp;f;
+printf("%.2f\n", *(float *)vptr); <span class="c-num">// 2.34</span>
+vptr = &amp;ch;
+printf("%c\n", *(char *)vptr);    <span class="c-num">// k</span></pre>
+    </div>
+    <div class="info-card">
+      <h4>Cách đọc <code>*(int *)vptr</code></h4>
+      <ul>
+        <li><code>(int *)vptr</code>: coi vptr là con trỏ đến <code>int</code>.</li>
+        <li>Dấu <code>*</code> bên ngoài: lấy giá trị tại đó.</li>
+        <li>Viết <code>*vptr</code> trực tiếp: gcc báo lỗi <code>void value not ignored</code>.</li>
+      </ul>
+      <h4 style="margin-top:10px;">Dùng ở đâu?</h4>
+      <ul>
+        <li>Làm <b>tham số hoặc giá trị trả về</b> của hàm xử lý dữ liệu <b>không phụ thuộc kiểu</b> (sao chép vùng nhớ mà không cần quan tâm định dạng).</li>
+        <li><code>malloc</code> trả về <code>void *</code>, nên viết <code>(int *)malloc(100 * sizeof(int))</code>.</li>
+        <li>Mọi loại con trỏ đều truyền được vào tham số <code>void *</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="example-box"><b>⭐ Ghi nhớ:</b> <code>void *</code> chứa được mọi địa chỉ; <b>đọc thì phải ép kiểu</b>. Ép sai kiểu (địa chỉ float ép thành <code>int *</code>) máy vẫn đọc nhưng ra số vô nghĩa, trình biên dịch không phát hiện được.</div>
+</div>
+
+<!-- ========== P3B TOPIC 7 ========== -->
+<div class="topic k2" id="p3b-t7-mang">
+  <div class="topic-head">
+    <div class="topic-num">7</div>
+    <div><h3>Con trỏ và mảng, các phép toán trên con trỏ</h3><div class="sub">Tên mảng = địa chỉ phần tử đầu · a[i] = *(a + i) · ++, --, trừ, so sánh</div></div>
+  </div>
+
+  <div class="easy-box"><b>🍼 Hiểu nhanh:</b> Các phần tử mảng nằm <b>liền nhau</b> trong bộ nhớ. <b>Tên mảng chính là địa chỉ phần tử đầu tiên</b>. Cộng 1 vào con trỏ là nhảy sang <b>phần tử kế tiếp</b> (máy tự nhân với số byte của kiểu), không phải sang byte kế tiếp.</div>
+
+  <div class="grid2">
+    <div class="info-card">
+      <h4>Con trỏ trỏ tới mảng</h4>
+<pre class="code" style="margin:0;">int values[100];
+int *valuesPtr;
+valuesPtr = values;        <span class="c-num">// không cần &amp;</span>
+valuesPtr = &amp;values[0];    <span class="c-num">// cách tương đương</span>
+
+*valuesPtr                 <span class="c-num">// values[0]</span>
+*(valuesPtr + 3)           <span class="c-num">// values[3]</span>
+*(valuesPtr + 10) = 27;    <span class="c-num">// values[10] = 27</span></pre>
+      <p style="margin-top:6px;">Khai báo con trỏ theo <b>kiểu của phần tử</b> (<code>int *</code>), không phải "con trỏ đến mảng".</p>
+    </div>
+    <div class="info-card">
+      <h4>Bốn cách viết cùng một phần tử</h4>
+<pre class="code" style="margin:0;">a[i]    *(a + i)    p[i]    *(p + i)</pre>
+      <p style="margin-top:6px;"><code>a[i]</code> và <code>*(a + i)</code> <b>tương đương</b>, dùng được cả khi a là tên mảng lẫn khi a là con trỏ.</p>
+      <table class="spec" style="margin:6px 0;">
+        <tr><th></th><th>Mảng <code>a</code></th><th>Con trỏ <code>p</code></th></tr>
+        <tr><td><code>sizeof</code></td><td>cả mảng (5 int = 20)</td><td>8</td></tr>
+        <tr><td><code>++</code></td><td><b>Lỗi</b> (<code>lvalue required</code>)</td><td>Được</td></tr>
+        <tr><td>Gán <code>= ...</code></td><td><b>Lỗi</b></td><td>Được</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h4 style="margin:14px 0 8px;">➕ Phép toán trên con trỏ</h4>
+  <table class="spec">
+    <tr><th>Phép toán</th><th>Kết quả</th><th>Ví dụ</th></tr>
+    <tr><td><code>p + n</code>, <code>p - n</code></td><td>Con trỏ cách p <b>n phần tử</b> (tiến / lùi)</td><td><code>ptr2 = ptr1 + 2;</code></td></tr>
+    <tr><td><code>++p</code>, <code>--p</code></td><td>Sang phần tử kế tiếp / phần tử trước</td><td><code>++valuesPtr;</code> trỏ <code>values[1]</code></td></tr>
+    <tr><td><code>p2 - p1</code> (cùng mảng)</td><td><b>Số nguyên</b>: khoảng cách tính bằng số phần tử</td><td><code>&amp;arr[4] - &amp;arr[1]</code> = 3</td></tr>
+    <tr><td><code>p1 &lt; p2</code>, <code>==</code>...</td><td>So sánh vị trí hai con trỏ cùng kiểu</td><td><code>array &lt; arrayEnd</code></td></tr>
+    <tr><td><code>p1 + p2</code>, <code>p1 * p2</code></td><td><b>Không hợp lệ</b></td><td>gcc: <code>invalid operands</code></td></tr>
+  </table>
+
+  <div class="grid2">
+    <div class="info-card">
+      <h4>Hợp lệ và không hợp lệ (bảng slide, <code>int urn[3]; int *ptr1, *ptr2;</code>)</h4>
+      <table class="spec" style="margin:6px 0;">
+        <tr><th>Hợp lệ</th><th>Không hợp lệ</th></tr>
+        <tr><td><code>ptr1++;</code></td><td><code>urn++;</code> (tên mảng không đổi được)</td></tr>
+        <tr><td><code>ptr2 = ptr1 + 2;</code></td><td><code>ptr2 = ptr2 + ptr1;</code></td></tr>
+        <tr><td><code>ptr2 = urn + 1;</code></td><td><code>ptr2 = urn * ptr1;</code></td></tr>
+      </table>
+    </div>
+    <div class="info-card">
+      <h4>🧪 Tính tổng mảng bằng con trỏ (arraySum)</h4>
+<pre class="code" style="margin:0;">int arraySum(int *array, const int n) {
+    int sum = 0;
+    int * const arrayEnd = array + n;
+    for ( ; array &lt; arrayEnd; ++array)
+        sum += *array;
+    return sum;
+}
+<span class="c-num">// {3,7,-9,3,6,-1,7,9,1,-5} → 21</span></pre>
+      <p style="margin-top:6px;"><code>arrayEnd</code> là vị trí <b>ngay sau</b> phần tử cuối. Tham số viết <code>int array[]</code> hay <code>int *array</code> đều được; nên dùng <code>[]</code> nếu trong hàm truy cập bằng chỉ số.</p>
+    </div>
+  </div>
+
+  <div class="example-box"><b>⭐ Ghi nhớ:</b> Tên mảng = <code>&amp;a[0]</code>; <code>a[i]</code> = <code>*(a + i)</code>; con trỏ cộng/trừ số nguyên, trừ hai con trỏ, so sánh được, <b>không cộng/nhân hai con trỏ</b>. Truyền mảng vào hàm là truyền <b>địa chỉ</b>, nên hàm sửa được phần tử mảng.</div>
+  <div class="example-box blue"><b>🔎 Lưu ý:</b> (1) Trình biên dịch <b>không kiểm tra</b> con trỏ có còn nằm trong mảng hay không: tăng quá đầu cuối là lỗi tràn mảng. (2) Slide nói giá trị con trỏ "có kiểu unsigned int": thực tế con trỏ là <b>kiểu riêng</b>, trên hệ 64 bit dài 8 byte (unsigned int chỉ 4 byte); chỉ nên hiểu là "một số không âm". (3) Slide gõ lẫn <code>valuesPtr</code> và <code>valuePtr</code>: hai tên phải giống nhau.</div>
+  <details class="quiz"><summary>❓ Tự kiểm tra: với mảng values ở trên, <code>arraySum(values, 3)</code> trả về bao nhiêu?</summary>
+    <div class="ans">3 + 7 + (−9) = <b>1</b>. Con trỏ chỉ đi qua 3 phần tử đầu.</div>
+  </details>
+</div>
+
+<!-- ========== P3B TOPIC 8 ========== -->
+<div class="topic k3" id="p3b-t8-chuoi">
+  <div class="topic-head">
+    <div class="topic-num">8</div>
+    <div><h3>Con trỏ và chuỗi ký tự</h3><div class="sub">char * duyệt chuỗi · 3 cách viết copyString · đếm ký tự bằng con trỏ</div></div>
+  </div>
+
+  <div class="easy-box"><b>🍼 Hiểu nhanh:</b> Chuỗi là mảng <code>char</code> kết thúc bằng <code>'\0'</code>. Dùng con trỏ <code>char *</code> đi từng ký tự, đến khi gặp <code>'\0'</code> (giá trị 0, tức <b>sai</b>) thì dừng.</div>
+
+  <div class="grid2">
+    <div class="info-card">
+<pre class="code" style="margin:0;">char text[] = "Hello";
+char *textPtr = text;   <span class="c-num">// trỏ text[0]</span>
+++textPtr;              <span class="c-num">// trỏ text[1] = 'e'</span>
+--textPtr;              <span class="c-num">// về lại text[0]</span></pre>
+      <table class="spec" style="margin:8px 0 0;">
+        <tr><th>Khai báo</th><th>Sửa được?</th><th><code>sizeof</code></th></tr>
+        <tr><td><code>char s1[] = "Hello";</code></td><td>Được (mảng riêng)</td><td>6</td></tr>
+        <tr><td><code>char *s2 = "Hello";</code></td><td><b>Không</b>: trỏ tới hằng chuỗi, sửa sẽ bị dừng chương trình</td><td>8</td></tr>
+      </table>
+      <p style="margin-top:6px;">Nên viết <code>const char *s2 = "Hello";</code> để trình biên dịch nhắc khi lỡ sửa.</p>
+    </div>
+    <div class="info-card">
+      <h4>3 cách viết hàm copyString</h4>
+<pre class="code" style="margin:0;"><span class="c-num">// 1. chỉ số</span>
+for (i = 0; from[i] != '\0'; ++i)
+    to[i] = from[i];
+to[i] = '\0';
+
+<span class="c-num">// 2. con trỏ</span>
+for ( ; *from != '\0'; ++from, ++to)
+    *to = *from;
+*to = '\0';
+
+<span class="c-num">// 3. rút gọn</span>
+while (*from)
+    *to++ = *from++;
+*to = '\0';</pre>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="info-card">
+      <h4>Đọc cách viết rút gọn</h4>
+      <ul>
+        <li><code>while (*from)</code> = <code>while (*from != '\0')</code>, vì <code>'\0'</code> bằng 0.</li>
+        <li><code>*to++ = *from++;</code> = chép ký tự, rồi dịch cả hai con trỏ. <code>++</code> hậu tố: dùng vị trí <b>cũ</b> để chép rồi mới tăng. <code>*to++</code> là <code>*(to++)</code>: tăng con trỏ, không tăng ký tự.</li>
+        <li>Vòng lặp dừng khi gặp <code>'\0'</code> mà chưa chép nó, nên <b>bắt buộc</b> thêm <code>*to = '\0';</code>. Thiếu thì in ra bị dính ký tự rác.</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h4>🧪 Đếm ký tự bằng con trỏ</h4>
+<pre class="code" style="margin:0;">int demKyTu(const char *chuoi) {
+    const char *cuoi = chuoi;
+    while (*cuoi) {
+        ++cuoi;
+    }
+    return cuoi - chuoi;  <span class="c-num">// trừ 2 con trỏ</span>
+}
+<span class="c-num">// "Hello FUNiX" → 11</span></pre>
+      <p style="margin-top:6px;">Lỗi hay gặp: viết <code>while (*cuoi);</code> (có <code>;</code>) hoặc <code>while (*cuoi) {}</code> làm <code>++cuoi</code> nằm ngoài vòng lặp: <b>lặp vô hạn</b>.</p>
+    </div>
+  </div>
+
+  <div class="example-box"><b>⭐ Ghi nhớ:</b> Tên chuỗi khi truyền vào hàm đã là địa chỉ (<code>noiChuoi(chuoi1, chuoi2, ketqua)</code>, không cần <code>&amp;</code> hay biến con trỏ riêng). Mọi hàm tự chép/nối chuỗi đều phải <b>tự thêm <code>'\0'</code></b> ở cuối.</div>
+</div>
+
+<!-- ========== P3B TOPIC 9 ========== -->
+<div class="topic k4" id="p3b-t9-ham">
+  <div class="topic-head">
+    <div class="topic-num">9</div>
+    <div><h3>Con trỏ và hàm: truyền tham chiếu, tham số const, trả về con trỏ</h3><div class="sub">Truyền tham trị vs truyền tham chiếu · swap · function1(x) và function2(&amp;x)</div></div>
+  </div>
+
+  <div class="easy-box"><b>🍼 Hiểu nhanh:</b> <b>Truyền tham trị</b>: hàm nhận <b>bản sao giá trị</b>, sửa trong hàm không ảnh hưởng biến bên ngoài. <b>Truyền tham chiếu</b> (truyền địa chỉ): hàm nhận <b>địa chỉ</b>, sửa qua <code>*</code> là sửa thẳng biến bên ngoài.</div>
+
+  <div class="grid2">
+    <div class="info-card">
+      <h4>❌ swap truyền tham trị: không hoán đổi được</h4>
+<pre class="code" style="margin:0;">void swap(int a, int b) {
+    int t = a; a = b; b = t;   <span class="c-num">// đổi bản sao</span>
+}
+int m = 3, n = 7;
+swap(m, n);     <span class="c-num">// m = 3, n = 7 (không đổi)</span></pre>
+    </div>
+    <div class="info-card">
+      <h4>✅ swap truyền tham chiếu</h4>
+<pre class="code" style="margin:0;">void swap(int *a, int *b) {
+    int t = *a; *a = *b; *b = t;
+}
+int m = 3, n = 7;
+swap(&amp;m, &amp;n);   <span class="c-num">// m = 7, n = 3</span></pre>
+    </div>
+  </div>
+
+  <table class="spec">
+    <tr><th>Cách gọi</th><th>Truyền gì</th><th>Khai báo hàm</th></tr>
+    <tr><td><code>function1(x);</code></td><td><b>Giá trị</b> của x</td><td><code>int function1(int num);</code></td></tr>
+    <tr><td><code>function2(&amp;x);</code></td><td><b>Địa chỉ</b> của x</td><td><code>int function2(int *ptr);</code></td></tr>
+  </table>
+
+  <div class="grid2">
+    <div class="info-card">
+      <h4>🔒 Tham số con trỏ const (chỉ đọc)</h4>
+<pre class="code" style="margin:0;">void inThongBao(const char *pmessage) {
+    printf("%s\n", pmessage);
+    <span class="c-num">// pmessage[0] = 'X';  → LỖI biên dịch</span>
+}</pre>
+      <p style="margin-top:6px;"><code>const</code> cho biết hàm <b>không sửa</b> dữ liệu mà đối số trỏ tới. Có thể khai báo chính con trỏ là <code>const</code> nữa, nhưng ít cần vì địa chỉ đã được truyền theo kiểu bản sao.</p>
+    </div>
+    <div class="info-card">
+      <h4>↩️ Hàm trả về con trỏ</h4>
+<pre class="code" style="margin:0;">int *timMax(int *arr, int n) {
+    int *pmax = arr;
+    for (int i = 1; i &lt; n; i++)
+        if (arr[i] &gt; *pmax) pmax = &amp;arr[i];
+    return pmax;         <span class="c-num">// trả về địa chỉ</span>
+}
+<span class="c-num">// {4,9,2,7,1}: *pm = 9, vị trí pm - ds = 1</span></pre>
+      <p style="margin-top:6px;">Khai báo: <code>int *tenHam(...)</code>. Hàm không chỉ trả về một giá trị mà có thể trả về <b>vị trí</b> trong một tập giá trị. <b>Không trả về địa chỉ biến cục bộ</b> của hàm (biến đó mất khi hàm kết thúc).</p>
+    </div>
+  </div>
+
+  <div class="example-box"><b>⭐ Ghi nhớ:</b> Muốn hàm <b>sửa biến của main</b>: tham số <code>int *p</code>, gọi bằng <code>&amp;bien</code>, trong hàm dùng <code>*p</code>. Muốn hàm <b>chỉ đọc</b> qua con trỏ: thêm <code>const</code>. Mảng và chuỗi luôn được truyền dưới dạng địa chỉ.</div>
+  <details class="quiz"><summary>❓ Tự kiểm tra: hàm <code>void binhPhuong(int *p)</code> được gọi thế nào để bình phương biến <code>so</code>?</summary>
+    <div class="ans"><code>binhPhuong(&amp;so);</code> và trong hàm viết <code>*p = (*p) * (*p);</code>. Thiếu <code>&amp;</code> thì hàm nhận một con số thay vì địa chỉ.</div>
+  </details>
+</div>
+
+<!-- ========== P3B TOPIC 10 ========== -->
+<div class="topic k5" id="p3b-t10-bai-tap">
+  <div class="topic-head">
+    <div class="topic-num">10</div>
+    <div><h3>Bài tập thường gặp và câu hỏi đọc code về con trỏ</h3><div class="sub">Lab 10.x · lỗi hay mắc · đáp án đã chạy thử</div></div>
+  </div>
+
+  <table class="spec">
+    <tr><th>Bài</th><th>Đoạn chính</th></tr>
+    <tr><td><b>10.1</b> Hiển thị địa chỉ biến, địa chỉ con trỏ, giá trị con trỏ, giá trị được trỏ</td><td><code>int *p = NULL; p = &amp;number;</code> rồi in <code>&amp;number</code>, <code>&amp;p</code>, <code>p</code> bằng <code>%p</code>, <code>*p</code> bằng <code>%d</code></td></tr>
+    <tr><td><b>10.2</b> Kích thước con trỏ char, int, float, double, long int</td><td><code>sizeof(pc)</code>... đều 8 trên hệ 64 bit</td></tr>
+    <tr><td><b>10.3</b> Con trỏ NULL hay NOT NULL</td><td><code>ptr1 = &amp;num</code>: NOT NULL; <code>ptr3 = 0</code>: NULL; <code>ptr2</code> chưa khởi tạo: <b>không xác định</b> (giá trị rác)</td></tr>
+    <tr><td><b>10.4</b> Đổi giá trị biến qua con trỏ</td><td><code>pNumber = &amp;number; *pNumber = 50;</code> (trỏ trước, ghi sau)</td></tr>
+    <tr><td><b>10.5</b> Cấp phát động 100 int rồi giải phóng</td><td><code>p = (int *)malloc(100 * sizeof(int));</code> kiểm tra <code>NULL</code>, dùng xong <code>free(p);</code> (cần <code>stdlib.h</code>)</td></tr>
+    <tr><td>Bình phương bằng con trỏ</td><td><code>void bp(int *p) { *p = (*p) * (*p); }</code>, gọi <code>bp(&amp;so)</code></td></tr>
+    <tr><td>Nhập mảng bằng con trỏ</td><td><code>int *p = mang; scanf("%d", p + i);</code> in bằng <code>*(p + i)</code></td></tr>
+    <tr><td>Sao chép mảng / chuỗi</td><td><code>*(p2 + i) = *(p1 + i);</code>; chuỗi thì dừng ở <code>'\0'</code> và tự thêm <code>'\0'</code></td></tr>
+    <tr><td>Nối 2 chuỗi</td><td>Vòng 1 chép s1 vào kq (i dừng ở độ dài s1); vòng 2 ghi s2 vào <code>kq + i + j</code>; cuối thêm <code>'\0'</code></td></tr>
+  </table>
+
+  <table class="spec">
+    <tr><th>Lỗi hay mắc</th><th>Cách tránh</th></tr>
+    <tr><td>Dùng <code>*p</code> khi p chưa khởi tạo</td><td>Khởi tạo <code>= &amp;bien</code> hoặc <code>= NULL</code>, kiểm tra trước khi dùng</td></tr>
+    <tr><td><code>scanf("%d", &amp;p)</code> với p là con trỏ</td><td><code>scanf("%d", p)</code> (p đã là địa chỉ)</td></tr>
+    <tr><td>In giá trị mà quên <code>*</code>: <code>printf("%d", p + i)</code></td><td><code>printf("%d", *(p + i))</code></td></tr>
+    <tr><td>Hai biến trùng tên: <code>int number; int *number;</code></td><td>Đặt tên con trỏ khác: <code>pNumber</code></td></tr>
+    <tr><td>Tham số thiếu kiểu: <code>void f(*number)</code></td><td><code>void f(int *number)</code></td></tr>
+    <tr><td>Viết hàm lồng trong <code>main</code></td><td>Hàm đặt ngoài và trước <code>main</code></td></tr>
+    <tr><td><code>scanf("%s", str[i])</code> với str là một chuỗi</td><td><code>scanf("%s", str)</code>: <code>str[i]</code> chỉ là một ký tự</td></tr>
+    <tr><td>Nhập chữ vào <code>%d</code> làm các lần nhập sau bị bỏ qua</td><td>Kiểm tra <code>scanf(...) != 1</code>, xóa phần sai bằng <code>while (getchar() != '\n');</code></td></tr>
+  </table>
+
+  <h4 style="margin:14px 0 8px;">❓ Câu hỏi đọc code (bấm để xem đáp án)</h4>
+  <details class="quiz"><summary>1. <code>int count = 10, x; int *int_pointer = &amp;count; x = *int_pointer; printf("count = %i, x = %i", count, x);</code></summary>
+    <div class="ans"><b>count = 10, x = 10</b>. <code>x</code> nhận giá trị tại địa chỉ int_pointer chứa, tức giá trị của count.</div>
+  </details>
+  <details class="quiz"><summary>2. <code>int value = 0; int *pvalue = &amp;value; scanf(" %d", pvalue); *pvalue = *pvalue * 2;</code> nhập 7 thì value bằng?</summary>
+    <div class="ans"><b>14</b>. Ghi qua con trỏ là ghi vào value.</div>
+  </details>
+  <details class="quiz"><summary>3. Kích thước con trỏ kiểu <code>char</code> / <code>short</code> trên hệ 64 bit?</summary>
+    <div class="ans"><b>8 byte</b> cả hai. Con trỏ chứa địa chỉ, mọi địa chỉ 64 bit đều 8 byte.</div>
+  </details>
+  <details class="quiz"><summary>4. <code>const int *p = &amp;x;</code> dòng nào lỗi: <code>*p = 3;</code> hay <code>p = &amp;y;</code>?</summary>
+    <div class="ans"><code>*p = 3;</code> lỗi (con trỏ hằng khóa giá trị). <code>p = &amp;y;</code> được.</div>
+  </details>
+  <details class="quiz"><summary>5. <code>void *v = &amp;i; printf("%d", *v);</code> có chạy không?</summary>
+    <div class="ans"><b>Lỗi biên dịch</b>: không lấy giá trị trực tiếp từ <code>void *</code>. Phải viết <code>*(int *)v</code>.</div>
+  </details>
+  <details class="quiz"><summary>6. <code>int a[5] = {10,20,30,40,50}; int *p = a; p++;</code> thì <code>*p</code> và <code>*(a + 3)</code> bằng?</summary>
+    <div class="ans"><code>*p</code> = <b>20</b> (p sang phần tử thứ hai); <code>*(a + 3)</code> = <b>40</b>.</div>
+  </details>
+</div>
+
+</section>
+
 </div><!-- /part-page 3 -->
 
 <footer>
@@ -3854,8 +4537,8 @@ for (int i = 0; s[i] != '\0'; i++) {   <span class="c-num">// duyệt tới '\0'
       <p>Toán tử & câu lệnh → Toán tử cơ bản → Nhị phân & bitwise → Ép kiểu, sizeof → Độ ưu tiên → Gỡ lỗi → Cách tính nhanh → if / else if → ? : → switch → goto → for → while & do while → vòng lặp lồng, break, continue → mảng một chiều, hai chiều → hàm, tham số, return → biến cục bộ, toàn cục → bài tập thường gặp</p>
     </div>
     <div onclick="setPart('3')">
-      <h4>👉 Phần 3 · Chuỗi ký tự</h4>
-      <p>Chuỗi & ký tự null → Khai báo & khởi tạo → Hiển thị, nhập, so sánh → Hằng: const & #define → Hàm string.h → Khái niệm con trỏ → Tìm kiếm & phân tách → Chuyển đổi chuỗi → Bài tập thường gặp</p>
+      <h4>👉 Phần 3 · Chuỗi ký tự & con trỏ</h4>
+      <p>Chuỗi & ký tự null → Khai báo & khởi tạo → Hiển thị, nhập, so sánh → Hằng: const & #define → Hàm string.h → Khái niệm con trỏ → Tìm kiếm & phân tách → Chuyển đổi chuỗi → Bài tập thường gặp → Con trỏ: khai báo, &amp; và *, NULL, const, void, mảng, chuỗi, truyền tham chiếu</p>
     </div>
     <div class="soon">
       <h4>⏳ Các Phần tiếp theo</h4>
